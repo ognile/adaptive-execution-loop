@@ -1,0 +1,4 @@
+interface:
+  display_name: "Adaptive Execution Loop"
+  short_description: "Track uncertain execution with evidence"
+  default_prompt: "Use $adaptive-execution-loop to drive an uncertain task with explicit experiments and promoted learnings."

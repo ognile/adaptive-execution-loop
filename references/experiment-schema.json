@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "adaptive-execution-loop experiment entry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "experiment_id",
+    "timestamp",
+    "task_slug",
+    "hypothesis",
+    "action",
+    "expected_signal",
+    "result",
+    "decision",
+    "status",
+    "evidence",
+    "promote_to_playbook"
+  ],
+  "properties": {
+    "experiment_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "task_slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "hypothesis": {
+      "type": "string",
+      "minLength": 1
+    },
+    "action": {
+      "type": "string",
+      "minLength": 1
+    },
+    "expected_signal": {
+      "type": "string",
+      "minLength": 1
+    },
+    "result": {
+      "type": "string",
+      "minLength": 1
+    },
+    "decision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "confirmed",
+        "rejected",
+        "inconclusive"
+      ]
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "promote_to_playbook": {
+      "type": "boolean"
+    },
+    "playbook_note": {
+      "type": "string"
+    }
+  }
+}
